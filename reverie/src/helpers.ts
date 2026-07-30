@@ -1,0 +1,51 @@
+import { useEffect, useState } from 'react';
+
+/* ---------- Assets ---------- */
+export const PORTAL_BG =
+  'https://res.cloudinary.com/dsdhxhhqh/image/upload/v1779974947/portal_bg_mu60k9.png';
+export const CURTAIN_LEFT =
+  'https://res.cloudinary.com/dsdhxhhqh/image/upload/v1779975070/curtain_left_cdht6q.png';
+export const CURTAIN_RIGHT =
+  'https://res.cloudinary.com/dsdhxhhqh/image/upload/v1779975071/curtain_right_a9bn3i.png';
+export const WORLD_BG =
+  'https://res.cloudinary.com/dsdhxhhqh/image/upload/v1779975077/world_bg_jzzcn1.jpg';
+
+// The cards MUST remain in this exact order (Card 3, Card 1, Card 2)
+export const CARD_IMAGES = [
+  'https://res.cloudinary.com/dsdhxhhqh/image/upload/v1779975070/card_3_nbwm25.jpg',
+  'https://res.cloudinary.com/dsdhxhhqh/image/upload/v1779975070/card_2_wr6al6.jpg', // Representing Card 1
+  'https://res.cloudinary.com/dsdhxhhqh/image/upload/v1779975070/card_1_jz8otj.jpg', // Representing Card 2
+];
+
+/* ---------- Parallax magnitudes ---------- */
+export const MAG = {
+  world: 6,
+  portal: 7,
+  curtainL: 14,
+  curtainR: 14,
+};
+
+/* ---------- Math helpers ---------- */
+export const easeInOut = (t: number) =>
+  t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+
+export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+export const clamp = (val: number, min: number, max: number) =>
+  Math.max(min, Math.min(max, val));
+
+/* ---------- Responsive hook ---------- */
+export function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = () => setIsMobile(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return isMobile;
+}
