@@ -6,6 +6,9 @@ dist
 dist-ssr
 *.local
 
+# Vercel deployment links
+.vercel
+
 # Logs
 logs
 *.log

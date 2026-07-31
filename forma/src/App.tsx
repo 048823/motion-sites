@@ -1,5 +1,40 @@
 import { useState, type FormEvent } from 'react';
-import { Twitter, Circle, Instagram, Linkedin, type LucideIcon } from 'lucide-react';
+import { Circle } from 'lucide-react';
+
+type IconComponent = React.ComponentType<{ size?: number }>;
+
+const iconProps = (size?: number) => ({
+  width: size ?? 24,
+  height: size ?? 24,
+  viewBox: '0 0 24 24',
+  fill: 'none' as const,
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round' as const,
+  strokeLinejoin: 'round' as const,
+});
+
+const Twitter: IconComponent = ({ size }) => (
+  <svg {...iconProps(size)}>
+    <path d="M22 4.01c-.86.38-1.78.64-2.75.76a4.8 4.8 0 0 0 2.1-2.65 9.6 9.6 0 0 1-3.04 1.16A4.78 4.78 0 0 0 11.1 7.1c0 .38.04.75.12 1.1A13.58 13.58 0 0 1 1.64 3.16a4.78 4.78 0 0 0 1.48 6.38A4.75 4.75 0 0 1 .96 8.9v.06a4.78 4.78 0 0 0 3.83 4.68 4.8 4.8 0 0 1-2.16.08 4.78 4.78 0 0 0 4.46 3.32A9.59 9.59 0 0 1 0 18.99a13.53 13.53 0 0 0 7.33 2.15c8.8 0 13.62-7.29 13.62-13.62 0-.21 0-.42-.02-.62A9.73 9.73 0 0 0 22 4.01Z" />
+  </svg>
+);
+
+const Instagram: IconComponent = ({ size }) => (
+  <svg {...iconProps(size)}>
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </svg>
+);
+
+const Linkedin: IconComponent = ({ size }) => (
+  <svg {...iconProps(size)}>
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6Z" />
+    <rect x="2" y="9" width="4" height="12" />
+    <circle cx="4" cy="4" r="2" />
+  </svg>
+);
 
 const VIDEO_URL =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260602_150901_c45b90ec-18d7-42ff-90e2-b95d7109e330.mp4';
@@ -21,7 +56,7 @@ function SocialBtn({
   label,
   className,
 }: {
-  icon: LucideIcon;
+  icon: IconComponent;
   label: string;
   className: string;
 }) {

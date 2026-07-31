@@ -42,14 +42,12 @@ export default function BoomerangVideoBg() {
     const onFrame = () => {
       captureFrame();
       if (!stopped && hasRVFC) {
-        // @ts-expect-error - rVFC not in all lib.dom versions
         video.requestVideoFrameCallback(onFrame);
       }
     };
 
     const onPlay = () => {
       if (hasRVFC) {
-        // @ts-expect-error - rVFC not in all lib.dom versions
         video.requestVideoFrameCallback(onFrame);
       } else {
         intervalId = window.setInterval(captureFrame, 1000 / 60);
